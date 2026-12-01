@@ -100,3 +100,90 @@ button.primary:hover:not(:disabled) { background: #bdffda; }
   .range-grid { column-gap: 12px; }
 }
 
+
+/* ---------- 货舱装载 ---------- */
+.hold-panel .panel-body { display: grid; gap: 10px; }
+.hold-options { display: grid; gap: 7px; grid-template-columns: repeat(auto-fit, minmax(0, 1fr)); }
+.stow-option { display: grid; gap: 3px; text-align: left; align-items: start; padding: 8px 9px; background: #1a2427; border-color: #2f403d; min-height: 0; }
+.stow-option.selected { border-color: #8edaaf; background: #1f2c2a; }
+.stow-option:disabled { opacity: .72; }
+.stow-option strong { font-size: 12px; }
+.stow-option span { font-size: 11px; color: #a9bdb8; line-height: 1.35; }
+.stow-option small { font-size: 10px; color: #8fa39e; }
+.stow-head { display: flex; align-items: center; gap: 6px; }
+.stow-head em { font-style: normal; font-size: 10px; color: #e9b868; border: 1px solid #6b5527; border-radius: 999px; padding: 0 6px; }
+.stow-head .ok { color: #8edaaf; margin-left: auto; }
+.blocked-tag { margin-left: auto; font-size: 10px; color: #f49c86; border: 1px solid #6d3e34; border-radius: 999px; padding: 0 6px; }
+.tab-row { display: flex; gap: 6px; flex-wrap: wrap; }
+.tab { display: grid; gap: 1px; justify-items: start; padding: 5px 9px; font-size: 11px; background: #182224; border-color: #2b3a37; min-height: 0; }
+.tab.selected { border-color: #e9b868; background: #26251c; }
+.tab small { color: #9fb2ae; font-size: 10px; }
+.hold-svg { width: 100%; height: auto; background: #0d1517; border-radius: 5px; border: 1px solid #263532; }
+.hold-svg text { font-family: inherit; }
+.hold-piece { color: #9fb2ae; }
+.hold-piece.mint { color: #86d7ae; }
+.hold-piece.amber { color: #e9b868; }
+.hold-piece.rose { color: #e99d8e; }
+.hold-piece.blue { color: #8dc8e0; }
+.hold-summary { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.hold-summary > div { display: grid; gap: 2px; padding: 7px 9px; background: #1a2427; border-left: 2px solid #3d544e; }
+.hold-summary span { font-size: 10px; color: #9fb2ae; }
+.hold-summary strong { font-size: 14px; }
+.hold-summary small { font-size: 10px; color: #8fa39e; line-height: 1.4; }
+.hold-note { margin: 0; font-size: 11px; color: #a9bdb8; line-height: 1.5; border-top: 1px dashed #2b3a37; padding-top: 8px; }
+.hold-legend { display: flex; flex-wrap: wrap; gap: 5px 14px; font-size: 11px; color: #9fb2ae; }
+.hold-legend span { display: flex; align-items: center; gap: 5px; }
+.swatch { width: 9px; height: 9px; border-radius: 2px; display: inline-block; }
+.swatch.pillar { background: #4d6660; }
+.swatch.door { background: #8edaaf; }
+.swatch.com { border: 1px dashed #e3edef; border-radius: 50%; }
+.route-block { border-top: 1px solid #2b3a37; padding-top: 8px; }
+.route-block h3, .burn-checks h3 { font-size: 12px; margin: 0 0 6px; color: #b9d2cc; display: flex; align-items: center; gap: 5px; }
+.route-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 7px; }
+.route-list > li { display: grid; gap: 3px; }
+.route-step { font-size: 10px; color: #e9b868; }
+.route-draw { font-size: 11px; color: #e3edef; font-weight: 600; }
+.route-moves { list-style: none; margin: 0; padding: 0 0 0 10px; display: grid; gap: 2px; }
+.route-moves li { font-size: 10px; color: #9fb2ae; }
+.route-moves li.shunt { color: #e9b868; }
+.danger { color: #f49c86 !important; }
+.burn-checks { border-top: 1px solid #30403d; margin-top: 9px; padding-top: 9px; display: grid; gap: 4px; }
+.burn-row { display: flex; justify-content: space-between; gap: 8px; font-size: 11px; color: #aebfbd; }
+.burn-row strong { color: #a3e3c4; font-variant-numeric: tabular-nums; }
+.burn-row.danger strong { color: #f49c86; }
+.burn-note { font-size: 10px; color: #8fa39e; }
+.cargo-note { display: flex; align-items: center; gap: 5px; font-size: 11px; color: #8fa39e; margin: 8px 0 0; }
+.active-stop { display: grid; gap: 2px; padding: 7px 9px; border-left: 2px solid #e9b868; background: #1f2422; font-size: 11px; color: #aebfbd; }
+.active-stop strong { color: #e9b868; font-size: 13px; }
+.active-stop small { color: #8fa39e; }
+.stop-line { display: flex; align-items: center; gap: 6px; }
+.stop-line b { display: grid; place-items: center; width: 15px; height: 15px; border-radius: 50%; background: #2b3a37; color: #cfe0da; font-size: 9px; }
+.stop-line small { color: #8fa39e; }
+.hop { display: flex; align-items: center; gap: 4px; }
+@media (max-width: 640px) {
+  .hold-summary { grid-template-columns: 1fr; }
+  .hold-options { grid-template-columns: 1fr; }
+}
+.hold-note.locked { border-top: 0; padding-top: 0; color: #e9b868; }
+.hold-track .lane-draw { color: #a3e3c4; stroke: #a3e3c4; }
+.hold-track .lane-shunt { color: #e9b868; stroke: #e9b868; opacity: .85; }
+.hold-svg.compact { max-height: 220px; }
+
+/* ---------- 抽取演示 ---------- */
+.route-player { display: grid; gap: 6px; }
+.route-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.route-head h3 { font-size: 12px; margin: 0; color: #b9d2cc; }
+.player-controls { display: flex; align-items: center; gap: 4px; font-size: 11px; color: #cfdeda; }
+.player-controls button { min-height: 26px; padding-inline: 6px; }
+.route-player input[type="range"] { margin: 0; }
+.player-status { display: flex; justify-content: space-between; gap: 8px; align-items: baseline; font-size: 11px; color: #aebfbd; min-height: 18px; }
+.player-status strong { color: #e9b868; }
+.player-status small { color: #8fa39e; font-size: 10px; }
+.segments { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 5px; }
+.segments li { display: flex; gap: 5px; align-items: baseline; font-size: 10px; padding: 3px 7px; border: 1px solid #2b3a37; border-radius: 999px; color: #a9bdb8; }
+.segments li.active { border-color: #e9b868; color: #e9b868; }
+.segments small { color: #7f948f; }
+.segments li.shunt { border-style: dashed; }
+.segments li.draw b, .segments li.draw span { color: #a3e3c4; }
+.stow-option { min-width: 0; }
+.stow-option strong, .stow-option span, .stow-option small { max-width: 100%; overflow-wrap: anywhere; }

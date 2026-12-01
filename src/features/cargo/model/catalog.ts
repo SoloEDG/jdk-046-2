@@ -1,11 +1,16 @@
-export const HOLD_LIMIT = 9;
+import { PIECES } from '../../hold/model/hold';
+
+/** Total payload the hold may carry, tonnes. */
+export const HOLD_LIMIT = 15;
 export const HULL_MASS = 12;
 
-export const CARGO = [
-  { id: 'medicine', name: '冷链医药', mass: 3.4, code: 'MED', color: 'mint' },
-  { id: 'cells', name: '聚变电芯', mass: 4.6, code: 'PWR', color: 'amber' },
-  { id: 'samples', name: '矿物样本', mass: 3.1, code: 'GEO', color: 'blue' },
-  { id: 'valves', name: '耐压阀组', mass: 5.2, code: 'MEC', color: 'rose' },
-] as const;
+/** One catalogue row per physical piece; masses live with the hold specs. */
+export const CARGO = PIECES.map(item => ({
+  id: item.id,
+  name: item.name,
+  mass: item.mass,
+  code: item.short,
+  color: item.color,
+}));
 
 export const cargo = (id: string) => CARGO.find(item => item.id === id)!;

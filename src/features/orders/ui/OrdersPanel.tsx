@@ -20,6 +20,8 @@ export function OrdersPanel({ active, port, locked, last, onAccept, onCancel }: 
       {active ? <CurrentOrder order={active} onCancel={locked ? undefined : onCancel} /> :
         CONTRACTS.filter(item => item.origin === port).map(item =>
           <OrderCard key={item.id} contract={item} onAccept={() => onAccept(item)} />)}
+      {!active && CONTRACTS.every(item => item.origin !== port) &&
+        <p className="empty">本站暂无始发订单，可先补给或等待其它航线。</p>}
       {last && <div className="last-result">上一航程 <strong>{RESULT_LABEL[last]}</strong></div>}
     </div>
   </section>;
